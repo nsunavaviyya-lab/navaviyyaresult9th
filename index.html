@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navaviyya Arabic College</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* ADD THESE CSS RULES SO THE COLORS WORK */
+        .status-pass { 
+            color: #27ae60 !important; /* Green */
+            font-weight: bold;
+        }
+        .status-fail { 
+            color: #e74c3c !important; /* Red */
+            font-weight: bold;
+        }
+        /* Styling for the result box */
+        .result-status { 
+            text-align: center; 
+            font-size: 1.2rem; 
+            padding: 10px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>NAVAVIYYA ARABIC COLLEGE</h3>
+    <p class="subtitle">SECOND TERM EXAMINATION RESULT</p>
+
+    <div class="search-area">
+        <input type="text" id="roll" placeholder="Enter Registration No">
+        <button id="fetch-btn" onclick="getResult()">GO</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzkYA10RJLSlOCzP5RELJtjxDpxuqJPCh9coULXBnC_kLaF06AsbG3a6_Pxab-8_2sg/exec"; 
+
+function getResult() {
+    const rollInput = document.getElementById("roll");
+    const roll = rollInput.value.trim(); 
+    const resultDiv = document.getElementById("result");
+    const fetchBtn = document.getElementById("fetch-btn");
+
+    if(!roll) { 
+        alert("Please enter a registration number"); 
+        return; 
+    }
+
+    fetchBtn.disabled = true;
+    fetchBtn.innerText = "...";
+    resultDiv.innerHTML = "<p>Searching database, please wait...</p>";
+
+    const finalURL = `${API}?roll=${encodeURIComponent(roll)}`;
+
+    fetch(finalURL)
+    .then(r => r.json())
+    .then(d => {
+        fetchBtn.disabled = false;
+        fetchBtn.innerText = "GO";
+
+        if (d.error) {
+            resultDiv.innerHTML = `<p style="color:red; font-weight:bold;">❌ ${d.error}</p>`;
+            return;
+        }
+
+        // --- COLOR LOGIC ---
+        let statusClass = "";
+        let resultValue = d.result ? d.result.toString().toUpperCase() : "";
+
+        if (resultValue.includes("PASS")) {
+            statusClass = "status-pass";
+        } else if (resultValue.includes("FAIL")) {
+            statusClass = "status-fail";
+        }
+        
+        // --- TEMPLATE LOGIC ---
+        resultDiv.innerHTML = `
+        <div id="marksheet">
+            <div class="student-info">
+                <p><b>Class:</b> ${d.className}</p>
+                <p><b>Reg No:</b> ${d.roll}</p>
+                <p><b>Name:</b> ${d.name}</p>
+            </div>
+            <table>
+                <tr><td>Qasas</td><td>${d.qasas}</td></tr>
+                <tr><td>Fiqh</td><td>${d.fiqh}</td></tr>
+                <tr><td>Nahvul Valih</td><td>${d.nahvul}</td></tr>
+                <tr><td>Thaqveem</td><td>${d.thaqveem}</td></tr>
+                <tr><td>Zanjan</td><td>${d.zanjan}</td></tr>
+                <tr><td>Hayulhal Valadh</td><td>${d.hayul}</td></tr>
+                <tr><td>Urdu</td><td>${d.urdu}</td></tr>
+                <tr><td>T&C</td><td>${d.tc}</td></tr>
+                <tr><td>English</td><td>${d.english}</td></tr>
+                <tr><td>Arabic</td><td>${d.arabic}</td></tr>
+                <tr class="highlight"><td>Total Marks</td><td>${d.total}</td></tr>
+                <tr><td>Max Marks</td><td>${d.max_marks}</td></tr>
+                <tr class="highlight"><td>Percentage</td><td>${d.percentage}%</td></tr>
+                <tr><td colspan="2" class="result-status ${statusClass}">RESULT: ${d.result}</td></tr>
+            </table>
+        </div>
+        <div class="actions">
+            <button class="btn-action btn-print" onclick="window.print()">Print PDF</button>
+            <button class="btn-action btn-share" onclick="share()">WhatsApp</button>
+        </div>`;
+    })
+    .catch((err) => {
+        fetchBtn.disabled = false;
+        fetchBtn.innerText = "GO";
+        resultDiv.innerHTML = "<p style='color:red'>Connection Error.</p>";
+    });
+}
+</script>
+</body>
+</html>

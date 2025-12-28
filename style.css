@@ -1,0 +1,21 @@
+:root { --primary: #2c3e50; --accent: #27ae60; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .box { background: white; width: 95%; max-width: 500px; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        h3 { color: var(--primary); margin: 0; }
+        .subtitle { font-size: 0.85rem; color: #7f8c8d; font-weight: bold; border-bottom: 2px solid var(--accent); display: inline-block; margin-bottom: 20px; }
+        .search-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; }
+        button#fetch-btn { padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #marksheet { background: #fafafa; padding: 15px; border-radius: 10px; border: 1px solid #eee; text-align: left; }
+        .student-info { margin-bottom: 10px; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .student-info p { margin: 3px 0; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; background: white; font-size: 0.9rem; }
+        th, td { padding: 8px 12px; border: 1px solid #eee; }
+        th { background: #f8f9fa; }
+        .highlight { font-weight: bold; background: #f1f1f1; }
+        .result-status { text-align: center; font-weight: bold; color: var(--accent); font-size: 1.2rem; padding: 10px; }
+        .actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-action { flex: 1; padding: 10px; border: none; border-radius: 5px; color: white; font-weight: bold; cursor: pointer; }
+        .btn-print { background: #3498db; }
+        .btn-share { background: #25D366; }
+        @media print { .search-area, .actions { display: none; } }
